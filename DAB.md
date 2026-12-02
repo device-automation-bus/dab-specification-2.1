@@ -94,6 +94,23 @@ The DAB protocol is built on top of
 publish-subscribe messaging transport protocol for connecting to remote devices.
 For more details, see https://mqtt.org/
 
+### Requirements Language
+
+The key words "MUST", "MUST NOT", "REQUIRED", "SHOULD", "SHOULD NOT",
+"RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as
+described in [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119) and
+[RFC 8174](https://datatracker.ietf.org/doc/html/rfc8174) when, and only when,
+they appear in all capitals, as shown here:
+
+- **MUST** / **REQUIRED**: Absolute requirement of the specification.
+- **MUST NOT**: Absolute prohibition of the specification.
+- **SHOULD** / **RECOMMENDED**: Recommended behavior; valid reasons may exist in
+  particular circumstances to ignore a recommendation, and **SHOULD** never
+  means **MUST**.
+- **SHOULD NOT**: Behavior that is not recommended, though not strictly
+  prohibited.
+- **MAY** / **OPTIONAL**: Truly optional behavior.
+
 ### Not covered in the specification
 
 The following topics are not covered in this specification:
@@ -143,9 +160,9 @@ To send requests and receive responses from DAB:
 
 1.  The responding client (device side) is running and subscribed to all topics
     corresponding to the supported DAB operations.
-2.  The requesting client (user side) determines to which topic responses should
-    be sent and subscribes to this `responseTopic`. Response topics may be
-    reused if `correlationData` is included, otherwise they must be unique.
+2.  The requesting client (user side) determines to which topic responses are
+    sent and subscribes to this `responseTopic`. Response topics may be
+    reused if `correlationData` is included, otherwise they MUST be unique.
 3.  The requesting client generates a unique binary request ID, referred to as
     `correlationData`, to aid in associating responses with requests. Use of
     correlation data is not required, but strongly encouraged.
@@ -212,17 +229,17 @@ multiple device clients.
 Implement the Device ID as follows:
 
 1.  The device under test defines its Device ID.
-    *   1.1. It may or may not be baked into the device, but it should be
+    *   1.1. It may or may not be baked into the device, but it SHOULD be
         globally unique.
     *   1.2. It may be configurable, but using transient values, such as current
         IP address, is not recommended as this can make reconnecting after
         restart difficult.
-2.  The Device ID must be a string. It must contain only lowercase alphanumeric
+2.  The Device ID MUST be a string. It MUST contain only lowercase alphanumeric
     characters, hyphens (`-`), and underscores (`_`).
 
 ### Device Setup
 
-When a device client connects to the MQTT broker, it should follow this setup
+When a device client connects to the MQTT broker, it follows this setup
 procedure:
 
 1.  Subscribe to all topics listed in this spec, like
@@ -235,7 +252,7 @@ A user client can discover all the DAB device clients present in the current
 setup using these steps:
 
 1.  A user client may connect to the MQTT broker when device clients are already
-    connected. The user client should then publish a request to the discovery
+    connected. The user client then publishes a request to the discovery
     topic `dab/discovery`, similar to this:
 
     ```json
@@ -284,8 +301,8 @@ For more information, see the
 
 ### Common DAB Request Payload
 
-All DAB requests must be valid JSON objects, even if empty. All DAB requests
-must inherit from the `DabRequest` format
+All DAB requests MUST be valid JSON objects, even if empty. All DAB requests
+MUST inherit from the `DabRequest` format
 
 #### Request format
 
@@ -304,7 +321,7 @@ An empty request is equal to an empty JSON map:
 
 ### Common DAB Response Payload
 
-All DAB responses must inherit from the `DabResponse` format. They must contain
+All DAB responses MUST inherit from the `DabResponse` format. They MUST contain
 the `status` field, and may contain the `error` field if an error occurs.
 
 #### Response format
@@ -353,20 +370,20 @@ interface DabResponse {
     </tr>
     <tr>
       <td>400</td>
-      <td>Bad request. The request was invalid or malformed. The explanation of the error must be included in the <code>error</code> field of the response.</td>
+      <td>Bad request. The request was invalid or malformed. The explanation of the error MUST be included in the <code>error</code> field of the response.</td>
     </tr>
     <tr>
       <td>500</td>
-      <td>Internal error. The explanation of the error must be included in the <code>error</code> field of the response.</td>
+      <td>Internal error. The explanation of the error MUST be included in the <code>error</code> field of the response.</td>
     </tr>
     <tr>
       <td>501</td>
-      <td>Not implemented. The device must return this error when the requested functionality is not implemented.</td>
+      <td>Not implemented. The device MUST return this error when the requested functionality is not implemented.</td>
     </tr>
   </tbody>
 </table>
 
-Operations must respond with one of the common status codes. An operation may
+Operations MUST respond with one of the common status codes. An operation may
 use another code if specified.
 
 #### Sample responses
@@ -445,7 +462,7 @@ receive only future messages.
 
 To standardize how applications and voice systems are referenced, key
 identifiers and names are in [Section 7 -- Appendix](#7-appendix). DAB
-implementations must use these App IDs and voice system names instead of
+implementations MUST use these App IDs and voice system names instead of
 internal code names. This ensures consistent names in test automation across
 DAB-capable platforms.
 
@@ -458,8 +475,8 @@ DAB-capable platforms.
 #### Operation: List all supported operations
 
 This operation lists all DAB operations that the device supports. All devices
-must implement this operation. The operations are identified by the name of the
-topic without the `dab` prefix. The result should not include the `list`
+MUST implement this operation. The operations are identified by the name of the
+topic without the `dab` prefix. The result MUST NOT include the `list`
 operations operation itself.
 
 ###### Request topic
@@ -742,7 +759,7 @@ interface LaunchApplicationRequest extends DabRequest {
 }
 ```
 
-In this sample, since `parameters` is defined, DAB implementations must URL
+In this sample, since `parameters` is defined, DAB implementations MUST URL
 decode each parameter and pass them in order. For example, Netflix would
 receive: `./netflix -KEY https://www.example-value.com -STANDALONE_PARAM
 "param-with-quotes"`. URL encoding preserves parameter order and special
@@ -1021,7 +1038,7 @@ interface ExitApplicationResponse extends DabResponse {
 This operation sideloads the application from the request URL. If already
 installed, it will uninstall and then reinstall the application.
 
-The URL must be an HTTP or HTTPS URL. Local file paths are not allowed.
+The URL MUST be an HTTP or HTTPS URL. Local file paths are not allowed.
 
 ###### Request topic
 
@@ -1071,7 +1088,7 @@ interface InstallApplicationRequest extends DabRequest {
     <tr>
       <td>timeout</td>
       <td>-</td>
-      <td><em>optional</em> Action timeout parameter in seconds. If the installation takes longer than the timeout, your implementation must stop the installation process and return a 408 timeout response.</td>
+      <td><em>optional</em> Action timeout parameter in seconds. If the installation takes longer than the timeout, your implementation MUST stop the installation process and return a 408 timeout response.</td>
     </tr>
   </tbody>
 </table>
@@ -1096,8 +1113,8 @@ type InstallApplicationResponse = DabResponse
 
 *Operation model: Request / Response*
 
-This operation uninstalls the application. This operation should also delete
-local storage. If uninstallation fails, the device should response with a 403
+This operation uninstalls the application. This operation SHOULD also delete
+local storage. If uninstallation fails, the device MUST respond with a 403
 error.
 
 ###### Request topic
@@ -1374,12 +1391,12 @@ interface GetDeviceInformationResponse extends DabResponse {
     </tr>
     <tr>
       <td>screenWidthPixels</td>
-      <td>Current screen resolution width measured in pixels. Should not be present when no screen is attached.</td>
+      <td>Current screen resolution width measured in pixels. MUST NOT be present when no screen is attached.</td>
       <td>1920</td>
     </tr>
     <tr>
       <td>screenHeightPixels</td>
-      <td>Current screen resolution height measured in pixels. Should not be present when no screen is attached.</td>
+      <td>Current screen resolution height measured in pixels. MUST NOT be present when no screen is attached.</td>
       <td>1080</td>
     </tr>
     <tr>
@@ -1389,13 +1406,13 @@ interface GetDeviceInformationResponse extends DabResponse {
     </tr>
     <tr>
       <td>deviceId</td>
-      <td>The unique identifier of this device. Should be same as <code>[DEVICE_ID]</code> in the topic.</td>
+      <td>The unique identifier of this device. MUST be the same as <code>[DEVICE_ID]</code> in the topic.</td>
       <td>device1</td>
     </tr>
   </tbody>
 </table>
 
-If any parameters are not applicable or unsupported, do not include them in the
+If any parameters are not applicable or unsupported, they MUST NOT be included in the
 response.
 
 #### Operation: Get device power mode
@@ -1423,7 +1440,7 @@ Gets the current power mode of the device.
     <tr>
       <td>DeepSleep</td>
       <td>The device is in an ultra low-power state, with only critical systems remaining operational. 
-        Devices supporting Wake-on-LAN technology should still capable of being awaken from this state.</td>
+        Devices supporting Wake-on-LAN technology SHOULD still be capable of being awakened from this state.</td>
     </tr>
   </tbody>
 </table>
@@ -1483,7 +1500,7 @@ interface GetPowerModeResponse extends DabResponse {
 *Operation model: Request / Response*
 
 Sets the power mode of the device. The operation returns a response after the
-device has been switched to the specified power mode. DAB must remain active
+device has been switched to the specified power mode. DAB MUST remain active
 regardless of the power mode. If the device is already in the requested power
 mode, its status is maintained, and a response is returned. Upon completion, the
 operation returns the device's current power mode.
@@ -1566,9 +1583,9 @@ interface SetPowerModeResponse extends DabResponse {
 *Operation model: Request / Response*
 
 This operation will start the device restart sequence.
-After the device is restarted, DAB should stay enabled;
+After the device is restarted, DAB SHOULD stay enabled;
 DAB remaining enabled is the only expectation of the specification.
-The response should be sent after this operation is initiated.
+The response MUST be sent after this operation is initiated.
 
 ###### Request topic
 
@@ -1607,12 +1624,12 @@ Error:
 
 *Operation model: Request / Response*
 
-This operation must invoke a full factory reset, similar to the UI menu option
-that users can select. DAB response must be provided prior to commencing the
-factory reset. DAB must remain enabled after factory reset. The DAB Device ID
-must not change after the reset. It is recognized that loss of network
+This operation MUST invoke a full factory reset, similar to the UI menu option
+that users can select. DAB response MUST be provided prior to commencing the
+factory reset. DAB MUST remain enabled after factory reset. The DAB Device ID
+MUST NOT change after the reset. It is recognized that loss of network
 (i.e. WiFi) may require users to intervene after factory reset. The response
-should be sent after this operation is initiated.
+MUST be sent after this operation is initiated.
 
 ###### Request topic
 
@@ -1657,12 +1674,12 @@ Error:
 
 *Operation model: Request / Response*
 
-This operation resets all network settings on the device. It must remove all
+This operation resets all network settings on the device. It MUST remove all
 stored network configurations (such as Wi-Fi credentials, encryption keys, and
 DHCP leases) and revert network settings to their defaults. This ensures the
 device reestablishes network connections from scratch, re-resolving anything
-tied to previous configurations. DAB must remain functional after the reset. The
-response should be sent after this operation is initiated.
+tied to previous configurations. DAB MUST remain functional after the reset. The
+response MUST be sent after this operation is initiated.
 
 ###### Request topic
 
@@ -1704,7 +1721,7 @@ Sample error:
 This operation is used to retrieve the possible values that can be assigned to
 each system setting.
 
-Operations and functions are optional if the device doesn't support them. If any parameters are not applicable or unsupported by the device, they should not be included in the response.
+Operations and functions are optional if the device doesn't support them. If any parameters are not applicable or unsupported by the device, they MUST NOT be included in the response.
 
 ###### Request topic
 
@@ -2264,7 +2281,7 @@ The following log categories are expected to be stored:
 3. **Crash Logs:** Dumps and logs generated when either system services or
    applications crash
 
-Logs must be returned when log collection is completed with
+Logs MUST be returned when log collection is completed with
 `system/logs/stop-collection`, described below.
 
 ##### Request topic
@@ -2311,7 +2328,7 @@ Error:
 This operation indicates the device to stop accumulating logs and respond with
 the collected logs so far.
 
-Devices must package the following categories of logs into a `.tar.gz` file with
+Devices MUST package the following categories of logs into a `.tar.gz` file with
 the following folder structure.
 
 ```
@@ -2340,15 +2357,15 @@ The intention of the structure is defined below:
 * `crash`: Contains files believes to be generated as a result of a crash of a
    system service or application. May be empty if no crash occurred.
 
-The `.tar.gz` must then be base64-encoded and included in the response as per
+The `.tar.gz` MUST then be base64-encoded and included in the response as per
 the following specification. Only logs generated between the start and stop
-collection requests must be returned.
+collection requests MUST be returned.
 
 When the `logArchive` exceeds the MQTT broker's message size limit (e.g. 200 MB)
-or the device platform's memory constraints, the response must be split into
+or the device platform's memory constraints, the response MUST be split into
 chunks. Each chunk will contain a portion of the base64-encoded `logArchive` and
 will be sent in multiple MQTT responses. The `remainingChunks` parameter will
-indicate how many more chunks are expected. The responses must be sent in order,
+indicate how many more chunks are expected. The responses MUST be sent in order,
 and DAB clients will wait until all chunks are received, which occurs when
 `remainingChunks` is set to 0.
 
@@ -2358,7 +2375,7 @@ and DAB clients will wait until all chunks are received, which occurs when
 
 ##### Operation Latency
 
-Max period between chunk response should be at most 2 seconds.
+Max period between chunk responses MUST be at most 2 seconds.
 
 ##### Request format
 
@@ -2584,13 +2601,13 @@ section.
   </tbody>
 </table>
 
-If an action is available on the device, it must be mapped to one of the
+If an action is available on the device, it MUST be mapped to one of the
 specified key codes.
 
 #### Custom keys
 
 The device may choose to accept key codes not specified in the Common key codes
-section if they are supported (such as vendor buttons). Custom keys must start
+section if they are supported (such as vendor buttons). Custom keys MUST start
 with `KEY_CUSTOM_` prefix.
 
 #### Operation: Get available input keys
@@ -2753,7 +2770,7 @@ interface SendLongKeyPressRequest extends DabRequest {
     </tr>
     <tr>
       <td>durationMs</td>
-      <td>Duration in milliseconds for which the key specified in keyCode should be pressed.</td>
+      <td>Duration in milliseconds for which the key specified in keyCode is pressed.</td>
     </tr>
   </tbody>
 </table>
@@ -2782,10 +2799,10 @@ only outputs currently supported.
 *Operation model: Request / Response*
 
 This operation captures the current output of the device and returns an image
-that is base64 encoded. The image must include both graphics plane content and
+that is base64 encoded. The image MUST include both graphics plane content and
 clear (non-DRM) stream video. DRM content and any video that passes through the
-device's secure video pipeline or trusted execution environment shall not be in
-the captured image. The image data must be in PNG format.
+device's secure video pipeline or trusted execution environment MUST NOT be in
+the captured image. The image data MUST be in PNG format.
 
 ##### Request topic
 
@@ -3143,7 +3160,7 @@ List of supported metrics.
 </table>
 
 If an application is not running, but telemetry collection is active, the device
-should return 0 for both CPU and memory.
+MUST return 0 for both CPU and memory.
 
 ### Message format
 
@@ -3523,18 +3540,18 @@ Error:
 *Operation model: Request / Response*
 
 This operation provides an HTTP URL. The URL identifies an audio file of MIME
-type `audio/wav`. This file is used for a voice request. The platform must issue
-a GET request to the URL. The platform routes the audio. It should treat the
+type `audio/wav`. This file is used for a voice request. The platform MUST issue
+a GET request to the URL. The platform routes the audio. It MUST treat the
 audio as if it came from the device's microphone.
 
-The audio must be a WAV format file containing 16-bit linear PCM, 16-kHz sample
-rate, single channel, little-endian byte order format. The sample rate must be
+The audio MUST be a WAV format file containing 16-bit linear PCM, 16-kHz sample
+rate, single channel, little-endian byte order format. The sample rate MUST be
 contained in the header.
 
-File size must not exceed 4MB.
+File size MUST NOT exceed 4MB.
 
 **Note:** The voice assistant language is expected to match the system language. 
-In typical usage, a system language change should be performed before sending 
+In typical usage, perform a system language change before sending 
 any voice command via audio file to ensure proper language recognition.
 
 #### Request topic
@@ -3569,7 +3586,7 @@ interface SendVoiceAsAudioRequest extends DabRequest {
     <tr>
       <td>voiceSystem</td>
       <td>-</td>
-      <td><em>Optional</em> Voice system to direct the audio to. The voice system must be enabled first. As <a href="#voice-system-name-registry">defined in the DAB Voice System Registry</a></td>
+      <td><em>Optional</em> Voice system to direct the audio to. The voice system MUST be enabled first. As <a href="#voice-system-name-registry">defined in the DAB Voice System Registry</a></td>
     </tr>
   </tbody>
 </table>
@@ -3609,7 +3626,7 @@ type SendVoiceAsAudioResponse = DabResponse
 *Operation model: Request / Response*
 
 This operation provides a text string to be used for a simulated voice request.
-The platform must treat the text string as if it were the transcribed output of
+The platform MUST treat the text string as if it were the transcribed output of
 a traditional, microphone-initiated voice request.
 
 #### Request topic
@@ -3644,7 +3661,7 @@ interface SendVoiceAsTextRequest extends DabRequest {
     <tr>
       <td>voiceSystem</td>
       <td>-</td>
-      <td>Voice system to direct the audio to. The voice system must be enabled first.</td>
+      <td>Voice system to direct the audio to. The voice system MUST be enabled first.</td>
     </tr>
   </tbody>
 </table>
@@ -3688,7 +3705,7 @@ Content is associated with an application that can open it.
 If the same content can be opened by multiple applications, there will be a
 separate `ContentEntry` for each application, each with its own unique entry ID.
 
-The operations must not change what is displayed on the screen.
+The operations MUST NOT change what is displayed on the screen.
 
 ```typescript
 interface ContentEntry {
@@ -3696,7 +3713,7 @@ interface ContentEntry {
    entryId: string,
    // The identifier of the application that opens the content.
    appId: string,
-   // The title of the content. The language of the title should match the device's settings.
+   // The title of the content. The language of the title SHOULD match the device's settings.
    title: string,
    // Base64-encoded PNG image of the content's poster in a data URL format.
    poster: string,
@@ -3806,7 +3823,7 @@ interface SearchContentResponse extends DabResponse {
 *Operation model: Request / Response*
 
 This operation retrieves content recommendations from the device.
-The returned content must match the content displayed in the device's
+The returned content MUST match the content displayed in the device's
 recommendations menu.
 
 #### Request topic
@@ -3938,7 +3955,7 @@ Error:
 *Operation model: Request / Response*
 
 This operation provides a way for user client to discover devices under the same
-MQTT broker. For each DAB capable device a device discovery response must be
+MQTT broker. For each DAB capable device a device discovery response MUST be
 provided.
 
 #### Request topic
@@ -3976,7 +3993,7 @@ interface DiscoverDevicesResponse extends DabResponse {
     </tr>
     <tr>
       <td>deviceId</td>
-      <td>The unique identifier of this device. Should be same as DEVICE_ID in other topics.</td>
+      <td>The unique identifier of this device. MUST be the same as DEVICE_ID in other topics.</td>
     </tr>
   </tbody>
 </table>
