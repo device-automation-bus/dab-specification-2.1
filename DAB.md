@@ -1583,7 +1583,7 @@ interface SetPowerModeResponse extends DabResponse {
 *Operation model: Request / Response*
 
 This operation will start the device restart sequence.
-After the device is restarted, DAB SHOULD stay enabled;
+After the device is restarted, DAB MUST stay enabled;
 DAB remaining enabled is the only expectation of the specification.
 The response MUST be sent after this operation is initiated.
 
