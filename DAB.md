@@ -3727,6 +3727,10 @@ The operation mimics a user performing a search in the device's search menu.
 
 `dab/[DEVICE_ID]/content/search`
 
+#### Operation Latency
+
+The operation MUST be completed within 3 seconds.
+
 #### Request format
 
 ```typescript
@@ -3813,6 +3817,10 @@ recommendations menu.
 
 `dab/[DEVICE_ID]/content/recommendations`
 
+#### Operation Latency
+
+The operation MUST be completed within 3 seconds.
+
 #### Request format
 
 ```typescript
@@ -3874,6 +3882,10 @@ content ID is an application specific content ID.
 #### Request topic
 
 `dab/[DEVICE_ID]/content/open`
+
+#### Operation Latency
+
+The operation MUST be completed within 10 seconds.
 
 #### Request format
 
