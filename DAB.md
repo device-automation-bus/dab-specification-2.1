@@ -3729,7 +3729,7 @@ The operation mimics a user performing a search in the device's search menu.
 
 #### Operation Latency
 
-The operation MUST be completed within 3 seconds.
+The operation MUST be completed within 5 seconds.
 
 #### Request format
 
@@ -3819,7 +3819,7 @@ recommendations menu.
 
 #### Operation Latency
 
-The operation MUST be completed within 3 seconds.
+The operation MUST be completed within 5 seconds.
 
 #### Request format
 
