@@ -1925,7 +1925,7 @@ interface ListSupportedSystemSettingsResponse extends DabResponse {
     </tr>
     <tr>
       <td>screenSaverTimeout</td>
-      <td>Supported screensaver timeout values in seconds. <code>min</code> and <code>max</code> give the supported range. If <code>values</code> is present, the device only supports those exact values (sorted ascending, with <code>min</code> and <code>max</code> equal to the first and last entries); otherwise any value from <code>min</code> to <code>max</code> is supported. If the field is absent, clients should assume <code>{ min: screenSaverMinTimeout }</code>.</td>
+      <td>Supported screensaver timeout values in seconds. <code>min</code> and <code>max</code> give the supported range. If <code>values</code> is present, the device only supports those exact values (sorted ascending, with <code>min</code> and <code>max</code> equal to the first and last entries); otherwise any value from <code>min</code> to <code>max</code> is supported. If <code>screenSaverTimeout</code> is absent and <code>screenSaverMinTimeout</code> is present, clients should assume <code>{ min: screenSaverMinTimeout }</code>.</td>
     </tr>
     <tr>
       <td>personalizedAds</td>
@@ -1951,7 +1951,7 @@ For settings with minimum/maximum values:
 
 - `min`: Minimum supported value for the setting.
 - `max`: Maximum supported value for the setting.
-- `values` (optional): The exact values the setting supports, for devices that only offer fixed options. When present, only these values are valid.
+- `values` (optional, `screenSaverTimeout` only): The exact values the setting supports, for devices that only offer fixed options. When present, only these values are valid.
 
 ###### Sample response
 
